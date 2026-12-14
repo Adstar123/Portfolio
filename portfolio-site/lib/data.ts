@@ -92,6 +92,39 @@ export const projects: Project[] = [
     route: "/projects/ai-copilot",
     routeLabel: "View Project",
   },
+  {
+    id: "equitylens",
+    title: "EquityLens",
+    tagline: "Fundamentals-only scoring for every ASX 300 company",
+    description: [
+      "Built a full stack app that scores every ASX 300 company from 0 to 100 by grading 7 financial-strength ratios against bands calibrated per sector, with no price inputs, so every point traces back to the accounts.",
+      "Engineered Go data pipelines on GitHub Actions cron that pull from Yahoo Finance, MarketIndex and the ASX with rate limiting, multi-source fallbacks and a bounded worker pool, feeding a pure, unit-tested scoring engine.",
+      "Shipped a Go/chi API with Google and GitHub OAuth, JWT, PostgreSQL and Redis caching behind an Angular 21 frontend featuring a three.js market city, plus an admin tool that previews sector configs on real companies before publishing.",
+    ],
+    techStack: [
+      "Go",
+      "Angular",
+      "TypeScript",
+      "PostgreSQL",
+      "Redis",
+      "three.js",
+      "GitHub Actions",
+    ],
+    github: "https://github.com/Adstar123/EquityLens",
+    live: "https://equitylens.money",
+  },
+  {
+    id: "variable-weather",
+    title: "VarIable Weather Everywhere",
+    tagline: "Native Rust weather mod for an open-world game",
+    description: [
+      "Built a Windows DLL mod in Rust and C that replaces an open-world game's stuck, mostly-sunny weather with changing spells across 14 weather kinds, from drizzle to hurricanes, handing control back during story missions.",
+      "Reverse engineered the closed binary at runtime: hand-parsed PE headers, signature-scanned the exception directory to bind 6,820 script commands, and byte-verified every engine site, disabling only the affected feature on a mismatch.",
+      "Detoured a per-frame native with MinHook for a 30 ms tick on the game's script threads, wrapped every foreign call in C SEH guards, and kept the weather logic pure and unit-tested with an offline Monte Carlo simulator.",
+    ],
+    techStack: ["Rust", "C", "Win32", "MinHook", "x86-64"],
+    github: "https://github.com/Adstar123/VarIable-Weather-Everywhere",
+  },
 ];
 
 export const skillCategories: SkillCategory[] = [

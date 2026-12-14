@@ -5,6 +5,8 @@ import Link from "next/link";
 import { ArrowUpRight, Github } from "lucide-react";
 import OpenGTOTeaser from "@/components/Projects/OpenGTOTeaser";
 import CopilotMock from "@/components/Projects/CopilotMock";
+import WeatherMock from "@/components/Projects/WeatherMock";
+import EquityLensMock from "@/components/Projects/EquityLensMock";
 
 interface Stat {
   value: string;
@@ -22,6 +24,8 @@ interface ProjectBlock {
   github?: string;
   route?: string;
   routeLabel?: string;
+  live?: string;
+  liveLabel?: string;
   Demo: React.ComponentType;
   align: "left" | "right";
 }
@@ -74,6 +78,54 @@ const PROJECTS: ProjectBlock[] = [
     route: "/projects/ai-copilot",
     routeLabel: "View deep-dive",
     Demo: CopilotMock,
+    align: "left",
+  },
+  {
+    num: "PRJ / 03",
+    title: "Equity",
+    italicWord: "Lens",
+    tagline:
+      "Every ASX 300 company scored out of 100 on its fundamentals, never its price.",
+    description:
+      "Live at equitylens.money. Go pipelines on GitHub Actions cron pull filings and quotes from Yahoo Finance, MarketIndex and the ASX, then grade 7 financial-strength ratios against bands calibrated for each sector and roll them into one explainable score. The scoring engine is a pure, unit-tested function that handles negative equity, debt-free balance sheets and missing data. A Go/chi API with Google and GitHub OAuth, Postgres and Redis sits behind an Angular 21 frontend whose three.js market city renders each company as a tower. Admins can preview a sector config on real companies before publishing it.",
+    stats: [
+      { value: "300", label: "ASX companies" },
+      { value: "7", label: "scored ratios" },
+      { value: "11", label: "sector configs" },
+      { value: "0", label: "price inputs" },
+    ],
+    stack: [
+      "Go",
+      "Angular",
+      "TypeScript",
+      "PostgreSQL",
+      "Redis",
+      "three.js",
+      "GitHub Actions",
+    ],
+    github: "https://github.com/Adstar123/EquityLens",
+    live: "https://equitylens.money",
+    liveLabel: "Visit live site",
+    Demo: EquityLensMock,
+    align: "right",
+  },
+  {
+    num: "PRJ / 04",
+    title: "VarIable ",
+    italicWord: "Weather",
+    tagline:
+      "A native Rust mod bringing changing weather, from drizzle to hurricanes, to an open-world game stuck on endless sun.",
+    description:
+      "A Windows DLL loaded into the Xbox Series build of an open-world game running on PC under a compatibility layer. With no address table to lean on, it parses the PE image by hand, binds the game's script commands by signature-scanning its exception directory, and byte-verifies every engine site before touching it, switching off just the affected feature if one doesn't match. A detour on a per-frame native gives it a 30 ms tick on the game's own script threads, where a unit-tested state machine runs weather spells as a weighted random walk over 14 weather kinds and hands control back during story missions. SEH guards written in C stop a bad read from ever taking the game down.",
+    stats: [
+      { value: "14", label: "weather kinds" },
+      { value: "6,820", label: "commands bound" },
+      { value: "30ms", label: "script tick" },
+      { value: "30", label: "unit tests" },
+    ],
+    stack: ["Rust", "C", "Win32", "MinHook", "x86-64", "Reverse engineering"],
+    github: "https://github.com/Adstar123/VarIable-Weather-Everywhere",
+    Demo: WeatherMock,
     align: "left",
   },
 ];
@@ -293,6 +345,23 @@ function ProjectBlockComponent({
               {project.routeLabel}
               <ArrowUpRight size={14} />
             </Link>
+          )}
+          {project.live && (
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor-hover
+              className="inline-flex items-center gap-2 px-5 py-3 font-mono text-[11px] tracking-[0.16em] uppercase transition-colors"
+              style={{
+                background: "#ff5b1f",
+                color: "#07080a",
+                border: "1px solid #ff5b1f",
+              }}
+            >
+              {project.liveLabel ?? "Visit live site"}
+              <ArrowUpRight size={14} />
+            </a>
           )}
           {project.github && (
             <a

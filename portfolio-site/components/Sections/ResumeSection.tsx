@@ -9,7 +9,7 @@ const RESUME_PATH = "/Adam_Jarick_2026_Resume.pdf";
 const HIGHLIGHTS = [
   "Full stack · AI/ML",
   "Building Commission NSW",
-  "Bugcrowd P1 · CVSS 9.8",
+  "Google VRP · Top 5 in Australia",
   "Baseline clearance",
 ];
 
