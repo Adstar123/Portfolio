@@ -165,16 +165,6 @@ button {
   50% { opacity: 0.6; }
 }
 
-@keyframes rain-fall {
-  from { transform: translate3d(0, -40px, 0) rotate(12deg); }
-  to { transform: translate3d(-80px, 420px, 0) rotate(12deg); }
-}
-
-@keyframes cloud-drift {
-  from { transform: translateX(-30%); }
-  to { transform: translateX(130%); }
-}
-
 /* ─── Reduced motion ─── */
 @media (prefers-reduced-motion: reduce) {
   *,
